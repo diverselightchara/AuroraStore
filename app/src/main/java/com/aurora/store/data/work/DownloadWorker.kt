@@ -566,6 +566,11 @@ class DownloadWorker @AssistedInject constructor(
                     deliveryClient = playClient
                     resolveWith(playClient)
                 }
+                is PlayException.AppNotSupported if exception.code == 2 && !authProvider.isAnonymous -> {
+                    Log.i(TAG, "Account-less delivery refused $packageName, using the account")
+                    deliveryClient = playClient
+                    resolveWith(playClient)
+                }
                 else -> throw exception
             }
         }
